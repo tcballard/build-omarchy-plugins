@@ -11,8 +11,9 @@ import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+from marketplace_preview import check_preview
 
-PREVIEWS = {"preview.png", "preview.jpg", "preview.jpeg", "preview.webp", "preview.avif"}
+
 SENSITIVE = re.compile(r"(?:access[_-]?token|api[_-]?key|client[_-]?secret|password)\s*[=:]\s*[\"']?[^\s\"']+", re.IGNORECASE)
 
 
@@ -86,20 +87,16 @@ def main(argv: list[str] | None = None) -> int:
                 except json.JSONDecodeError as error:
                     add("error", "fixture-json", f"Fixture JSON is invalid: {error}", path)
 
-    previews = [path for path in root.iterdir() if path.is_file() and path.name.lower() in PREVIEWS] if root.is_dir() else []
-    if not previews:
-        add("warning", "preview-missing", "No supported root marketplace preview image is present.")
-    if len(previews) > 1:
-        add("error", "preview-count", "Marketplace input should contain at most one root preview.", previews[1])
-    for path in previews:
-        if path.stat().st_size > 50 * 1024 * 1024:
-            add("error", "preview-size", "Preview exceeds 50 MB.", path)
+    preview, code, message = check_preview(root)
+    if code:
+        add("warning" if code == "preview-missing" else "error", code, message, preview)
 
     result = {
         "plugin_dir": str(root),
         "ok": not any(item.level == "error" for item in items),
         "items": [asdict(item) for item in items],
         "mutated": False,
+        "preview": preview.name if preview else None,
     }
     if args.as_json:
         print(json.dumps(result, indent=2, sort_keys=True))

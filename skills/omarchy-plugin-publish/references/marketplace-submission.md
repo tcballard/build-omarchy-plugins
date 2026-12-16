@@ -1,22 +1,55 @@
 # Omarchy community marketplace submission
 
-Verified against
-[`omacom/omarchy-plugin-marketplace`](https://github.com/omacom/omarchy-plugin-marketplace)
-at commit `3e38844761e5a4045243fd1c9ca272e4c6b61c12` on 3 October 2026.
-The submission form is vendored in the bundle contract ledger. These are pinned values, not a claim that today's destination,
-form, categories, or limits are unchanged. Verify upstream before submission;
-if it differs, adapt the draft and flag the generator/contract drift rather than
-send an obsolete form.
+Reviewed 16 December 2026 against the [submission guide](https://github.com/omacom/omarchy-plugin-marketplace/blob/ccda20c2e794349ae2ccb8af35b92ff673177475/SUBMISSION.md),
+[form](https://github.com/omacom/omarchy-plugin-marketplace/blob/ccda20c2e794349ae2ccb8af35b92ff673177475/.github/ISSUE_TEMPLATE/submit-plugin.yml) and
+[lifecycle policy](https://github.com/omacom/omarchy-plugin-marketplace/blob/ccda20c2e794349ae2ccb8af35b92ff673177475/README.md#qa--lifecycle-policy)
+at `ccda20c2e794349ae2ccb8af35b92ff673177475`. Recheck before acting.
 
-## Repository contract
+## New listings
 
-- public GitHub repository root URL;
-- one plugin with root `manifest.json`;
-- root README with installation and removal instructions;
-- root license and documented external dependencies;
-- globally unique permanent plugin ID outside `omarchy.*`; and
-- optional single root preview named `preview.png`, `.jpg`, `.jpeg`, `.webp`,
-  or `.avif` (currently at most 50 MB and 40 megapixels).
+Check the public GitHub repository root at the candidate SHA. Require one
+plugin with `manifest.json`, a README covering installation and removal,
+a licence, documented dependencies and a globally unique permanent ID outside
+`omarchy.*`. Search the catalogue and retired IDs first.
+
+Every new submission needs a root preview, even for a service. Use one of
+`preview.gif`, `preview.png`, `preview.webp`, `preview.jpg`, `preview.jpeg` or
+`preview.avif`. The [catalogue](https://github.com/omacom/omarchy-plugin-marketplace/blob/ccda20c2e794349ae2ccb8af35b92ff673177475/scripts/build-catalog.mjs)
+selects in that order. A GIF can stand alone or accompany a still. A README
+embed, nested image or scaffold SVG cannot satisfy the requirement.
+
+Check the selected image opens, depicts the current plugin and meets the
+50 MB and 40 megapixels per frame limits. Animated GIFs have two further
+limits of 300 frames and 120 megapixels across all frames. Local helpers
+inspect working files, names, byte size and headers only. Verify decoding,
+dimensions, frame count, permissions and inclusion in the remote commit separately.
+
+For an existing listing, adding `preview.gif` at the root of the default
+branch needs no ticket. Check after the daily refresh. Expect playback on
+card hover subject to reduced motion preferences, and automatically on detail
+and Discover views. Use the verification workflow for code updates.
+
+## QA and recovery
+
+Apply the following to community plugins. Built-ins and shell suites are
+excluded. A working plugin can stay indefinitely regardless of its stars or
+last commit. Measure inactivity from the last upstream commit. Check the
+catalogue status, repository identity and open verification requests before
+reporting a risk. Confirm actual removal separately.
+
+| Evidence | Marketplace action |
+| --- | --- |
+| Repository renamed or transferred with an active redirect, unchanged GitHub node/database identity and a valid matching manifest | Migrate to the canonical URL and preserve the plugin ID. |
+| Confirmed 404 (deleted or private), archived repository or security policy violation | Immediate delisting. |
+| Catalogue validation reports `Compatibility failed` | Delist at 30 or more days without an upstream commit. |
+| Never verified **and** broken | Delist at 90 or more days without an upstream commit. |
+| Confirmed Omarchy 4.5 / 4.6+ incompatibility (`needs-fixes`) | Delist at 90 or more days without an upstream commit. Skip this rule while a verification request is open. |
+
+Distinguish confirmed incompatibility from a security scan label or an
+unrelated CI failure. An author can also request removal. If already delisted,
+the old ID is permanently retired. Fix and retest on current Omarchy, choose
+a new unique ID, update manifest, commands, settings migration and docs, then
+follow the new listing route. Never create a duplicate to bypass review.
 
 ## Listing values
 
@@ -27,7 +60,7 @@ Categories are case-sensitive:
 
 Choose one to three tags:
 
-`AI`, `Bar`, `Education`, `Games`, `Hyprland`, `Kids`, `Launcher`, `Media`,
+`AI`, `Bar`, `Education`, `Finance`, `Games`, `Hyprland`, `Kids`, `Launcher`, `Media`,
 `Power management`, `Quickshell`, `Security`, `System`, `VPN`, `Workspaces`.
 The generator also accepts its older lowercase/hyphenated CLI spellings and
 emits these form labels.
@@ -89,14 +122,10 @@ rerunning the old workflow does not create one. If registration succeeded and
 deployment/finalization failed, recover that phase rather than resubmit.
 
 These rules are pinned in the bundle's verification form and
-[verification workflow](https://github.com/omacom/omarchy-plugin-marketplace/blob/bdf7c4fd1c0cb2bc1175dc0931362727aa4a0cb3/VERIFICATION.md).
+[verification workflow](https://github.com/omacom/omarchy-plugin-marketplace/blob/ccda20c2e794349ae2ccb8af35b92ff673177475/VERIFICATION.md).
 Recheck the live contract before acting.
 
-## Intake and operational updates — 3 October 2026
-
-The submission/verification forms, SECURITY.md and VERIFICATION.md are unchanged
-from the previous reviewed pin. Hancore's implementation changes matter to
-troubleshooting, without creating new author-facing schema requirements:
+## Troubleshooting
 
 - [Malformed CLI intake](https://github.com/omacom/omarchy-plugin-marketplace/commit/1f845b73e7324ee0bde2f7c121032066aa9cc295):
   malformed `[Plugin]:` requests now receive the submission label so their actual

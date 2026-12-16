@@ -167,6 +167,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("plugin_dir", type=Path)
     parser.add_argument("--json", action="store_true", dest="as_json")
     parser.add_argument("--allow-dirty", action="store_true")
+    parser.add_argument("--new-listing", action="store_true", help="Require a root preview for a new marketplace submission.")
     parser.add_argument("--validator", type=Path, help="Path to the trusted test skill's validate_plugin.py when skills are installed separately.")
     parser.add_argument("--tag", help="Verify an existing annotated vX.Y.Z release tag.")
     parser.add_argument("--published", action="store_true", help="Verify a historical published tag; requires --tag and --release-dir.")
@@ -189,7 +190,8 @@ def main(argv: list[str] | None = None) -> int:
         try:
             payload = json.loads(result.stdout)
             for error in payload.get("errors", []):
-                add("error", error["code"], error["message"], error.get("path", ""))
+                level = "warning" if error["code"] == "preview-missing" and not args.new_listing else "error"
+                add(level, error["code"], error["message"], error.get("path", ""))
             for warning in payload.get("warnings", []):
                 add("warning", warning["code"], warning["message"], warning.get("path", ""))
             security = payload.get("security", {})
@@ -307,9 +309,6 @@ def main(argv: list[str] | None = None) -> int:
         workflow = root / ".github" / "workflows"
         if not workflow.is_dir() or not any(workflow.glob("*.yml")) and not any(workflow.glob("*.yaml")):
             add("warning", "ci-missing", "No GitHub Actions workflow was found.")
-        preview = [path for path in root.iterdir() if path.name.lower() in {"preview.png", "preview.jpg", "preview.jpeg", "preview.webp", "preview.avif"}]
-        if not preview:
-            add("warning", "preview-missing", "Visual plugins should include a current root marketplace preview.")
 
     ok = not any(item.level == "error" for item in items)
     result_payload = {

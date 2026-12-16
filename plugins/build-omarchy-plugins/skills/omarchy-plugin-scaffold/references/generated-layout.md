@@ -40,8 +40,10 @@ The generator refuses:
 
 ## After generation
 
-Replace sample state and copy, convert `preview.svg` to a current root preview
-image, and document every real dependency. Preserve the generated manifest
+Replace sample state and copy and document every real dependency.
+For a new marketplace listing, capture the actual result. The placeholder
+`preview.svg` does not qualify. Commit a root `preview.gif`, `preview.png`,
+`preview.webp`, `preview.jpg`, `preview.jpeg` or `preview.avif`. Preserve the generated manifest
 mapping, lifecycle functions, test entry point, explicit install/remove
 instructions, and license.
 

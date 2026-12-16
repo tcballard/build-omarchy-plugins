@@ -14,6 +14,8 @@ python3 "<skill-dir>/scripts/validate_plugin.py" /absolute/path/to/plugin
 python3 "<skill-dir>/scripts/validate_plugin.py" --json --security /absolute/path/to/plugin
 ```
 
+For a **new marketplace listing**, run `validate_plugin.py --publish --strict --security <plugin-dir>`. A root preview is required even for services. A GIF takes priority over a still. Verify the selected image decodes within marketplace limits and exists in the submitted commit. Local development can proceed without a preview.
+
 The portable checker does not execute plugin code. Schema checks and advisory security diagnostics do not establish runtime correctness or certify safety. Reconcile differences with the installed `omarchy plugin validate <path>` and current marketplace contract.
 
 Verify relevant layers: manifest/path; exact Qt/Quickshell imports; fixture/unit behavior; live discovery, enablement, visible interaction, IPC, reload and disablement; installation/update/removal for lifecycle changes. Include tray popout placement, language switching/RTL and Qt 6.12 palette lookup when affected.

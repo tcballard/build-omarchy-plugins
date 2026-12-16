@@ -6,6 +6,12 @@
 
 Kinds: {{KINDS}}
 
+## Marketplace preview
+
+Before a new marketplace submission, commit a real capture at the repository
+root as `preview.gif`, `preview.png`, `preview.webp`, `preview.jpg`, `preview.jpeg`
+or `preview.avif`. The generated `preview.svg` is a placeholder.
+
 ## GitHub topics
 
 Pair this badge with `omarchy` and `omarchy-plugin` in your GitHub repository's

@@ -53,7 +53,7 @@ function copy(files, destination) {
 }
 
 // The pinned upstream snapshot is kept byte-for-byte. Apply these documented
-// authoring compatibility fixes only to the new checkout (integration version 3).
+// authoring compatibility fixes only to the new checkout (integration version 4).
 function portablePaths(directory) {
   function replace(relative, before, after) {
     const file = path.join(directory, relative);
@@ -61,6 +61,9 @@ function portablePaths(directory) {
     if (text.split(before).length !== 2) throw Error(`Compatibility patch no longer matches: ${relative}`);
     fs.writeFileSync(file, text.replace(before, after));
   }
+  replace('.template/blueprint/README.md', 'a real on-device screenshot is pending.',
+    'capture pending. Before a new marketplace submission, commit a root `preview.gif`, `preview.png`, `preview.webp`, `preview.jpg`, `preview.jpeg` or `preview.avif`.');
+  replace('scripts/check.mjs', "  assert(!readme.includes('](preview.png)'), 'Do not embed an absent preview');", '');
   replace('scripts/template.mjs', '[path.relative(base, p)]', "[path.relative(base, p).split(path.sep).join('/')]");
   for (const relative of ['scripts/check.mjs', 'scripts/github.mjs']) {
     replace(relative, "import path from 'node:path';", "import path from 'node:path';\nimport { fileURLToPath } from 'node:url';");
@@ -147,7 +150,7 @@ try {
       const result = run(temporary, ['scripts/check.mjs']);
       fs.writeFileSync(path.join(temporary, '.template/source.json'), JSON.stringify({
         repository: lock.repository, commit: lock.commit, templateVersion: lock.templateVersion,
-        integrationVersion: 3, compatibility: ['posix-relative-paths', 'file-url-entrypoints', 'omit-agent-instructions', 'omit-workbench'],
+        integrationVersion: 4, compatibility: ['root-preview-guidance', 'posix-relative-paths', 'file-url-entrypoints', 'omit-agent-instructions', 'omit-workbench'],
       }, null, 2) + '\n');
       fs.mkdirSync(destination);
       const modes = new Map(files.map(f => [f.path, f.mode]));

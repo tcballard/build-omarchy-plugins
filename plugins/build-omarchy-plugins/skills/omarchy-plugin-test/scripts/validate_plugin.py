@@ -47,7 +47,6 @@ TEXT_SUFFIXES = {
     ".py", ".qml", ".rs", ".service", ".sh", ".toml", ".txt", ".xml",
     ".yaml", ".yml",
 }
-PREVIEW_NAMES = {"preview.png", "preview.jpg", "preview.jpeg", "preview.webp", "preview.avif"}
 MAX_MANIFEST_BYTES = 1024 * 1024
 MAX_TEXT_BYTES = 2 * 1024 * 1024
 MAX_FILE_BYTES = 64 * 1024 * 1024
@@ -478,12 +477,11 @@ def validate_publish_surface(root: Path, report: Report, strict: bool) -> None:
             report.add("warning" if not strict else "error", "remove-docs", "README should include the standard omarchy plugin remove command.", readme)
     if not any((root / name).is_file() for name in ("LICENSE", "LICENSE.md", "COPYING")):
         report.add("warning" if not strict else "error", "license-file", "A root license file is required for marketplace submission.")
-    previews = [path for path in root.iterdir() if path.is_file() and path.name.lower() in PREVIEW_NAMES]
-    if len(previews) > 1:
-        report.add("error", "preview-count", "Use at most one supported root preview image.", previews[1])
-    for preview in previews:
-        if preview.stat().st_size > 50 * 1024 * 1024:
-            report.add("error", "preview-size", "Preview exceeds the current 50 MB marketplace limit.", preview)
+    from marketplace_preview import check_preview
+
+    preview, code, message = check_preview(root)
+    if code:
+        report.add("error", code, message, preview or "")
 
 
 def scan_workflow(path: Path, text: str, report: Report) -> None:
@@ -630,7 +628,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--json", action="store_true", dest="as_json")
     parser.add_argument("--security", action="store_true", help="Run advisory deterministic security checks.")
     parser.add_argument("--strict", action="store_true", help="Promote publish-surface and compatibility warnings to errors where defined.")
-    parser.add_argument("--publish", action="store_true", help="Check root README, license, install/remove docs, and preview limits.")
+    parser.add_argument("--publish", action="store_true", help="Check root README, license, install/remove docs and required root preview for a new listing.")
     parser.add_argument("--deny-capability", action="append", default=[],
                         choices=DENIABLE_CAPABILITIES,
                         help="Fail on a selected QML/JS pattern as a project architecture rule; runs advisory scan. Repeat as needed.")

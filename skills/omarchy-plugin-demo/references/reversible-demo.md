@@ -29,9 +29,19 @@ If restoration fails, print the retained backup paths and leave them intact.
 Never recursively delete a broad path or a target derived only from an unset
 environment variable.
 
-## Screenshot
+## Marketplace preview
 
-Wait for a machine-readable ready state over IPC. Dismiss unrelated shell
-surfaces, focus the intended monitor/workspace, and capture the smallest useful
-region. The community marketplace accepts a single root `preview.png`, `.jpg`,
-`.jpeg`, `.webp`, or `.avif`, currently limited to 50 MB and 40 megapixels.
+Wait for a machine-readable ready state over IPC. Dismiss unrelated surfaces.
+Capture the smallest useful region. For a GIF, start with a clear still frame,
+show one action and its result, and check every frame for private data.
+
+Commit the capture at the root for every new marketplace submission. Choose
+`preview.gif`, `preview.png`, `preview.webp`, `preview.jpg`, `preview.jpeg` or
+`preview.avif`. A GIF wins over a still. Inspect actual playback on card hover
+(with reduced motion respected), detail and Discover. For a listed plugin,
+a root GIF refreshes daily without a ticket.
+
+Open the selected image and check the [limits](https://github.com/omacom/omarchy-plugin-marketplace/blob/ccda20c2e794349ae2ccb8af35b92ff673177475/SUBMISSION.md).
+Allow at most 50 MB and 40 megapixels per frame. For animated GIFs also check
+at most 300 frames and width × height × frames ≤ 120,000,000 pixels.
+Preflight checks name, size and header only. Report any unverified limits.

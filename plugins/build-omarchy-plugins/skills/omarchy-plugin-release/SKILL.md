@@ -11,6 +11,8 @@ Reconcile candidate source, version, tests and preview provenance. Resolve `<ski
 python3 "<skill-dir>/scripts/release_preflight.py" /absolute/path/to/plugin
 ```
 
+Pass `--new-listing` when preparing a new marketplace submission. A missing root preview then blocks every plugin kind. For ordinary releases and historical checks it remains advisory. Use the current test skill alongside this release skill.
+
 Read [release contract](references/release-contract.md) before tagging or publishing; read [preflight options](references/preflight-options.md) for renamed skill paths, tagged candidates and historical asset audits. A missing trusted validator remains a failed prerequisite.
 
 - Bind root manifest version, notes, tested commit, tag and assets to the same candidate. Require a clean tree for release; never move a published tag.

@@ -5,7 +5,7 @@
 - one root `manifest.json` and matching entry points;
 - root README with requirements, install, use, update, and removal;
 - root license and third-party dependency/license notes;
-- current root preview for visual plugins;
+- current root preview for every new marketplace submission, including services. A root `preview.gif` may replace or accompany a still image.
 - automated portable tests and current live-shell evidence;
 - public issue/support route and security reporting instructions.
 

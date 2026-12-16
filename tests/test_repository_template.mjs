@@ -26,6 +26,15 @@ function generate(t) {
   return output;
 }
 
+test('a local preview link passes only once the capture exists', t => {
+  const output = generate(t);
+  fs.appendFileSync(path.join(output, 'README.md'), '\n![Plugin](preview.png)\n');
+  assert.notEqual(run(['scripts/check.mjs'], output).status, 0);
+  fs.writeFileSync(path.join(output, 'preview.png'), Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64'));
+  const checked = run(['scripts/check.mjs'], output);
+  assert.equal(checked.status, 0, checked.stderr);
+});
+
 test('complete pinned snapshot verifies without a network request', () => {
   const result = run([generator, '--check'], os.tmpdir());
   assert.equal(result.status, 0, result.stderr);
@@ -41,7 +50,8 @@ test('generates initialized project, identity, provenance and executable tests i
   assert(fs.readFileSync(path.join(output, 'StarterWidget.qml'), 'utf8').includes('io.github.tester.example'));
   assert.equal(read(path.join(output, '.template/project.json')).initialized, true);
   assert.equal(read(path.join(output, '.template/source.json')).commit, 'f99681e69937d21c2d4414ac9f65a0fd01fea714');
-  assert.equal(read(path.join(output, '.template/source.json')).integrationVersion, 3);
+  assert.equal(read(path.join(output, '.template/source.json')).integrationVersion, 4);
+  assert.match(fs.readFileSync(path.join(output, 'README.md'), 'utf8'), /preview\.gif/);
   assert(!fs.existsSync(path.join(output, '.git')));
   assert.equal(read(path.join(output, 'docs/ACCEPTANCE.json')).status, 'not-run');
   if (process.platform !== 'win32') assert(fs.statSync(path.join(output, 'tests/run')).mode & 0o111);
