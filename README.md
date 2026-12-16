@@ -178,9 +178,9 @@ release. Each skill defines the inputs it uses and the evidence it hands on.
 | [omarchy-service-ipc](skills/omarchy-service-ipc/SKILL.md) | Build process-wide services and stable IPC contracts without leaking credentials. |
 | [omarchy-plugin-debug](skills/omarchy-plugin-debug/SKILL.md) | Diagnose discovery, validation, load, reload, config, and runtime failures. |
 | [omarchy-plugin-test](skills/omarchy-plugin-test/SKILL.md) | Run manifest, static security, QML, fixture, and live-shell test layers. |
-| [omarchy-plugin-demo](skills/omarchy-plugin-demo/SKILL.md) | Create reversible demos and marketplace-ready screenshots using fictional data. |
+| [omarchy-plugin-demo](skills/omarchy-plugin-demo/SKILL.md) | Capture marketplace screenshots and animated GIFs with fictional data. |
 | [omarchy-plugin-release](skills/omarchy-plugin-release/SKILL.md) | Preflight a clean, documented, reproducible plugin release. |
-| [omarchy-plugin-publish](skills/omarchy-plugin-publish/SKILL.md) | Prepare and, after owner approval, submit the exact marketplace issue. |
+| [omarchy-plugin-publish](skills/omarchy-plugin-publish/SKILL.md) | Check listing health, handle migrations and prepare or submit an approved marketplace issue. |
 | [omarchy-plugin-migrate](skills/omarchy-plugin-migrate/SKILL.md) | Separate legacy machine integration from the Quattro shell surface and migrate safely. |
 
 ## Deterministic tools

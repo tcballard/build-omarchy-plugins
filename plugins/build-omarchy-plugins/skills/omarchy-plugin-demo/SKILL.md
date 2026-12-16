@@ -1,6 +1,6 @@
 ---
 name: omarchy-plugin-demo
-description: Create or verify a deterministic Omarchy plugin demo and marketplace screenshot using fictional data. Use for fixture CLIs, isolated state, reversible shell setup, screenshot capture, and demo evidence; never use real credentials or live personal data.
+description: Create or verify a deterministic Omarchy plugin demo and marketplace screenshot or preview GIF using fictional data. Use for fixture CLIs, isolated state, reversible shell setup, screenshot capture, and demo evidence; never use real credentials or live personal data.
 ---
 
 # Demonstrate an Omarchy plugin
@@ -17,6 +17,6 @@ Read [reversible demo](references/reversible-demo.md) before a harness touches t
 - Back up config and installation with unique paths; refuse stale recovery artifacts.
 - Restore config, plugin, workspace, cursor and normal shell on exit, failure or interruption. Retain recovery files and exact paths if restoration fails.
 - Use an empty workspace and machine-readable readiness, not arbitrary long sleeps.
-- Capture a focused frame and check the current marketplace preview limits (pinned guidance: under 50 MB and 40 megapixels).
+- Capture a focused still or short `preview.gif` for every new listing. Check [preview limits and playback](references/reversible-demo.md#marketplace-preview) before handoff. A missing capture is advisory while preparing the harness.
 
 Without a live display, finish portable fixtures/harness checks and report capture as unrun. A mockup does not prove a plugin ran. Report source/fixture identity, actual capture path and restoration result so release work can distinguish prepared assets from observed runtime evidence.

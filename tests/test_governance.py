@@ -25,9 +25,12 @@ class GovernanceTests(unittest.TestCase):
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
         payload = json.loads(result.stdout)
         self.assertTrue(payload["ok"])
-        self.assertEqual(17, len(payload["contracts"]))
+        self.assertEqual(20, len(payload["contracts"]))
         names = {item["name"] for item in payload["contracts"]}
         self.assertIn("Omarchy marketplace CLI intake", names)
+        self.assertIn("Omarchy marketplace QA and lifecycle", names)
+        self.assertIn("Omarchy marketplace submission guide", names)
+        self.assertIn("Omarchy marketplace preview selection", names)
         self.assertIn("Omarchy marketplace canonical verification subject", names)
         settings = next(
             item for item in payload["contracts"]

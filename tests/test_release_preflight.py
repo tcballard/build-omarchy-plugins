@@ -45,6 +45,7 @@ class ReleasePreflightTests(unittest.TestCase):
             test_script.parent.mkdir(parents=True)
             shutil.copy2(SCRIPT, release_script)
             shutil.copy2(PREFLIGHT.validator_path(), test_script)
+            shutil.copy2(PREFLIGHT.validator_path().with_name("marketplace_preview.py"), test_script.parent)
             manifest_path = root / "manifest.json"
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             manifest["barWidget"]["schema"] = [

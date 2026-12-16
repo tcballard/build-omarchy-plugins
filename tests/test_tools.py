@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import os
@@ -17,6 +18,9 @@ SKILLS = REPO / "skills"
 OPENAI_SKILLS = PLUGIN / "skills"
 GENERATOR = SKILLS / "omarchy-plugin-scaffold" / "scripts" / "new_plugin.py"
 VALIDATOR = SKILLS / "omarchy-plugin-test" / "scripts" / "validate_plugin.py"
+GIF = base64.b64decode("R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==")
+PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=")
+DEMO = SKILLS / "omarchy-plugin-demo" / "scripts" / "demo_preflight.py"
 PUBLISH = SKILLS / "omarchy-plugin-publish" / "scripts" / "prepare_submission.py"
 RELEASE = SKILLS / "omarchy-plugin-release" / "scripts" / "release_preflight.py"
 PACKAGE = REPO / "scripts" / "package_submission.py"
@@ -309,10 +313,54 @@ class ToolTests(unittest.TestCase):
             self.assertEqual("needs-fixes", security["outcome"])
             self.assertIn("curl-pipe-shell", {item["code"] for item in security["findings"]})
 
+    def test_standalone_skills_share_preview_policy(self) -> None:
+        canonical = VALIDATOR.with_name("marketplace_preview.py").read_bytes()
+        for script in (PUBLISH, DEMO):
+            self.assertEqual(canonical, script.with_name("marketplace_preview.py").read_bytes())
+
+    def test_new_listing_requires_root_capture_even_for_services(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "fixture"
+            self.assertEqual(0, generate(root, ("service",)).returncode)
+            self.assertIn("preview.gif", (root / "README.md").read_text(encoding="utf-8"))
+            (root / "demo/preview.gif").write_bytes(GIF)
+            draft = root / "draft.md"
+            check = [sys.executable, str(VALIDATOR), "--json", str(root)]
+            self.assertEqual(0, run(check).returncode)
+            rejected = run(check + ["--publish"])
+            self.assertEqual(1, rejected.returncode)
+            self.assertIn("preview-missing", {e["code"] for e in json.loads(rejected.stdout)["errors"]})
+            prepare = [sys.executable, str(PUBLISH), "--plugin-dir", str(root), "--category", "System",
+                       "--tag", "finance", "--repository", "https://github.com/example/fixture",
+                       "--json", "--output", str(draft)]
+            self.assertIn("preview-missing", run(prepare).stderr)
+            self.assertFalse(draft.exists())
+            release = run([sys.executable, str(RELEASE), "--new-listing", "--json", str(root)])
+            self.assertEqual(["error"], [i["level"] for i in json.loads(release.stdout)["items"]
+                                         if i["code"] == "preview-missing"])
+            for name, data in [("preview.png", PNG), ("preview.gif", GIF)]:
+                (root / name).write_bytes(data)
+                result = run(prepare)
+                self.assertEqual(0, result.returncode, result.stderr)
+                self.assertEqual(name, json.loads(result.stdout)["preview"])
+                checked = run(check + ["--publish", "--strict"])
+                self.assertEqual(0, checked.returncode, checked.stdout)
+                demo = json.loads(run([sys.executable, str(DEMO), "--json", str(root)]).stdout)
+                self.assertEqual(name, demo["preview"])
+                self.assertFalse([i for i in demo["items"] if i["code"].startswith("preview-")])
+            for data, code in [(b"", "preview-size"), (b"<svg/>", "preview-invalid")]:
+                (root / "preview.gif").write_bytes(data)
+                self.assertIn(code, run(prepare).stderr)
+                self.assertEqual(1, run(check + ["--publish"]).returncode)
+            with (root / "preview.gif").open("wb") as stream:
+                stream.truncate(50 * 1024 * 1024 + 1)
+            self.assertIn("preview-size", run(prepare).stderr)
+
     def test_submission_body_preserves_exact_contract(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / "fixture"
             self.assertEqual(0, generate(output).returncode)
+            (output / "preview.png").write_bytes(PNG)
             result = run([
                 sys.executable, str(PUBLISH), "--plugin-dir", str(output),
                 "--repository", "https://github.com/example/fixture",
@@ -336,9 +384,11 @@ class ToolTests(unittest.TestCase):
         options = form.split("id: tags", 1)[1].split("options:", 1)[1].split("validations:", 1)[0]
         tags = [line.strip()[2:] for line in options.splitlines() if line.strip().startswith("- ")]
         self.assertIn("VPN", tags)
+        self.assertIn("Finance", tags)
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / "fixture"
             self.assertEqual(0, generate(output).returncode)
+            (output / "preview.gif").write_bytes(GIF)
             command = [
                 sys.executable, str(PUBLISH), "--plugin-dir", str(output),
                 "--repository", "https://github.com/example/fixture",

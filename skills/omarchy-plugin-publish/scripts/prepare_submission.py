@@ -10,13 +10,15 @@ import subprocess
 import sys
 from pathlib import Path
 
+from marketplace_preview import check_preview
+
 
 CATEGORIES = {
     "Appearance", "Desktop", "Developer Tools", "Hardware", "Kids", "Productivity",
     "System", "Widgets", "Other",
 }
 TAGS = {
-    "AI", "Bar", "Education", "Games", "Hyprland", "Kids", "Launcher", "Media",
+    "AI", "Bar", "Education", "Finance", "Games", "Hyprland", "Kids", "Launcher", "Media",
     "Power management", "Quickshell", "Security", "System", "VPN", "Workspaces",
 }
 TAG_ALIASES = {tag.lower().replace(" ", "-"): tag for tag in TAGS}
@@ -79,6 +81,11 @@ def main(argv: list[str] | None = None) -> int:
         print("prepare_submission.py: provide a GitHub repository root URL", file=sys.stderr)
         return 2
 
+    preview, code, message = check_preview(root)
+    if code:
+        print(f"prepare_submission.py: {code}: {message}", file=sys.stderr)
+        return 2
+
     title = f"[Plugin]: {name.strip()}"
     body = f"""### Repository URL
 
@@ -117,6 +124,7 @@ def main(argv: list[str] | None = None) -> int:
         "plugin_id": plugin_id,
         "repository": repository,
         "submitted": False,
+        "preview": preview.name,
         "requires_owner_approval": True,
     }
     if args.as_json:

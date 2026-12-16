@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-11-08",
+  "reviewedAt": "2026-12-16",
   "contracts": [
     {
       "name": "Agent Skills specification",
@@ -46,26 +46,25 @@
       "name": "Omarchy marketplace submission form",
       "repository": "https://github.com/omacom/omarchy-plugin-marketplace",
       "trackedRef": "refs/heads/main",
-      "pinnedCommit": "bc49ed6ee941da0cab2796da4a0e0e878b5c5642",
+      "pinnedCommit": "ccda20c2e794349ae2ccb8af35b92ff673177475",
       "path": ".github/ISSUE_TEMPLATE/submit-plugin.yml",
-      "sha256": "c1ad7232142853395352386b32b0cdaf9529b5372aa4182938297d26085cdea7",
+      "sha256": "6c9e81538f9e6a5c41cefb7d663140d263837d7112dd64eaa18b472f3ca5848a",
       "vendoredPath": "contracts/marketplace-submit-plugin.yml",
       "assumptions": [
         "Tags use form display labels; preserve exact headings and five acknowledgments.",
-        "Reviewed 2026-11-08; see docs/reviews/2026-11-08-host-refresh.md for changes and evidence limits."
+        "Reviewed 2026-12-16. The form requires a root preview and includes Finance."
       ]
     },
     {
       "name": "Omarchy marketplace security review semantics",
       "repository": "https://github.com/omacom/omarchy-plugin-marketplace",
       "trackedRef": "refs/heads/main",
-      "pinnedCommit": "bc49ed6ee941da0cab2796da4a0e0e878b5c5642",
+      "pinnedCommit": "ccda20c2e794349ae2ccb8af35b92ff673177475",
       "path": "SECURITY.md",
       "sha256": "87beed5e57813bb9efdb02ae3bd50cbbdfdecb4ed5beba67a8573dbd4202ec5f",
       "assumptions": [
         "New listing/update selective disposition may accept exact non-blocking findings; existing-snapshot maintainer-verified remains capability-only.",
-        "The portable advisory does not reproduce the authoritative baseline or prove runtime safety.",
-        "Reviewed 2026-11-08; see docs/reviews/2026-11-08-host-refresh.md for changes and evidence limits."
+        "The portable advisory does not reproduce the authoritative baseline or prove runtime safety."
       ]
     },
     {
@@ -86,12 +85,11 @@
       "name": "Omarchy marketplace verification form",
       "repository": "https://github.com/omacom/omarchy-plugin-marketplace",
       "trackedRef": "refs/heads/main",
-      "pinnedCommit": "bc49ed6ee941da0cab2796da4a0e0e878b5c5642",
+      "pinnedCommit": "ccda20c2e794349ae2ccb8af35b92ff673177475",
       "path": ".github/ISSUE_TEMPLATE/verify-plugin.yml",
       "sha256": "7d31318916ad5afcf6029ea7744a69898c9f1111ca0405abeb56a685fff0bc0c",
       "assumptions": [
-        "The standard-installation acknowledgment applies only to removal of a manual override.",
-        "Reviewed 2026-11-08; see docs/reviews/2026-11-08-host-refresh.md for changes and evidence limits."
+        "The standard-installation acknowledgment applies only to removal of a manual override."
       ],
       "vendoredPath": "contracts/marketplace-verify-plugin.yml"
     },
@@ -99,36 +97,33 @@
       "name": "Omarchy marketplace verification workflow",
       "repository": "https://github.com/omacom/omarchy-plugin-marketplace",
       "trackedRef": "refs/heads/main",
-      "pinnedCommit": "bc49ed6ee941da0cab2796da4a0e0e878b5c5642",
+      "pinnedCommit": "ccda20c2e794349ae2ccb8af35b92ff673177475",
       "path": "VERIFICATION.md",
       "sha256": "4679f3b49feef166588dd61107f7d9e311059ba5c87032fa1332f14f1c343ee9",
       "assumptions": [
-        "Publication, verified snapshot and mutable current-upstream installation are separate states.",
-        "Reviewed 2026-11-08; see docs/reviews/2026-11-08-host-refresh.md for changes and evidence limits."
+        "Publication, verified snapshot and mutable current-upstream installation are separate states."
       ]
     },
     {
       "name": "Omarchy marketplace CLI intake",
       "repository": "https://github.com/omacom/omarchy-plugin-marketplace",
       "trackedRef": "refs/heads/main",
-      "pinnedCommit": "bc49ed6ee941da0cab2796da4a0e0e878b5c5642",
+      "pinnedCommit": "ccda20c2e794349ae2ccb8af35b92ff673177475",
       "path": "scripts/submission.mjs",
-      "sha256": "d77d59d106662e97ca861936f7cb83c01382074c6ebe6313dc4b79aff40ba511",
+      "sha256": "29ed74ff897055d5aedc310fba79d4d9a7dc759b6591f8d11eb3b8ed961b0ef2",
       "assumptions": [
-        "Malformed [Plugin]: requests are labeled for form-error reporting; this does not establish validation or approval.",
-        "Reviewed 2026-11-08; see docs/reviews/2026-11-08-host-refresh.md for changes and evidence limits."
+        "Malformed [Plugin]: requests are labeled for form-error reporting; this does not establish validation or approval."
       ]
     },
     {
       "name": "Omarchy marketplace canonical verification subject",
       "repository": "https://github.com/omacom/omarchy-plugin-marketplace",
       "trackedRef": "refs/heads/main",
-      "pinnedCommit": "bc49ed6ee941da0cab2796da4a0e0e878b5c5642",
+      "pinnedCommit": "ccda20c2e794349ae2ccb8af35b92ff673177475",
       "path": "scripts/verification-subject.mjs",
       "sha256": "e1ce6507ce91aa963ef302aea3a08e51e1e130bd84807ce9d5b2c3cf0b694ae4",
       "assumptions": [
-        "A recorded former repository resolves only for its own existing listing; later scans and approval use the canonical repository.",
-        "Reviewed 2026-11-08; see docs/reviews/2026-11-08-host-refresh.md for changes and evidence limits."
+        "A recorded former repository resolves only for its own existing listing; later scans and approval use the canonical repository."
       ]
     },
     {
@@ -215,6 +210,41 @@
       "assumptions": [
         "Use the supported restart command with existing authorization; respect active session-lock protection.",
         "IPC readiness alone does not establish notification-service or lock recovery."
+      ]
+    },
+    {
+      "name": "Omarchy marketplace submission guide",
+      "repository": "https://github.com/omacom/omarchy-plugin-marketplace",
+      "trackedRef": "refs/heads/main",
+      "pinnedCommit": "ccda20c2e794349ae2ccb8af35b92ff673177475",
+      "path": "SUBMISSION.md",
+      "sha256": "bad871a089dfa4d84db14042534375a4b070423a21673773716bf7591fc8a9ba",
+      "assumptions": [
+        "Every new listing requires a supported root preview. GIF takes priority over a still image.",
+        "Maximum 50 MB and 40 megapixels per frame. Animated GIFs also have a 300 frame and 120 megapixel total limit."
+      ]
+    },
+    {
+      "name": "Omarchy marketplace QA and lifecycle",
+      "repository": "https://github.com/omacom/omarchy-plugin-marketplace",
+      "trackedRef": "refs/heads/main",
+      "pinnedCommit": "ccda20c2e794349ae2ccb8af35b92ff673177475",
+      "path": "README.md",
+      "sha256": "3c2d83378acec6a3f02d35339eb9969a7927d62ba5bad4770f131869a75495a7",
+      "assumptions": [
+        "Community listing health depends on repository status, security, validation and upstream inactivity. Stars do not count.",
+        "Check migration eligibility before treating a redirect as a dead repository. Retired IDs cannot be reused."
+      ]
+    },
+    {
+      "name": "Omarchy marketplace preview selection",
+      "repository": "https://github.com/omacom/omarchy-plugin-marketplace",
+      "trackedRef": "refs/heads/main",
+      "pinnedCommit": "ccda20c2e794349ae2ccb8af35b92ff673177475",
+      "path": "scripts/build-catalog.mjs",
+      "sha256": "910c5d67ab99bfc9be5834cfad0d194231d4706bc060c82779eeab4eab1f9f64",
+      "assumptions": [
+        "Root filenames match case-insensitively in GIF, PNG, WebP, JPG, JPEG, AVIF order. The byte limit is 50 MiB."
       ]
     }
   ]

@@ -75,11 +75,13 @@ and Git mode of every file. `new_repository.mjs --check` detects added, missing
 or changed files and rejects symlinks. This checks the reviewed local lock; it
 is not a signature or an online assertion about upstream's current branch.
 
-Integration version 3 makes explicit compatibility adjustments in the
+Integration version 4 makes explicit compatibility adjustments in the
 generated copy: normalize relative paths to `/`, and use `fileURLToPath` for
 the check/setup CLI entry points; omit root and blueprint `AGENTS.md` and its
 receipt/check requirement; omit the deprecated Workbench definition, its receipt/check
 requirement and recommendations from both generated files and the retained blueprint.
+The generated README explains the root preview requirement. Its link check
+accepts a preview once the file exists.
 Authoring-agent instructions must stay outside the
 checkout installed by Omarchy. The pinned source snapshot remains intact;
 `.template/source.json` in each generated project records the pin and adjustments.

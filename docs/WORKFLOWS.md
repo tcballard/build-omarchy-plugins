@@ -12,7 +12,9 @@ Read the installed Omarchy guide and relevant project instructions first. Use on
 | Screenshot/demo | Demo | Fictional fixtures, real capture when available and restoration evidence. |
 | Legacy integration | Migrate | Requested shell surface moves while helper, credentials and data retain ownership. |
 | Release | Release | Source/version/assets reconciled, required evidence and unresolved gates explicit. |
-| Marketplace preparation/submission | Publish | Exact-SHA draft or authorized remote write, verified against current official contract. |
+| New marketplace listing | Demo → test → release → publish | Root capture committed at the checked SHA, release preflight with `--new-listing`, then a draft or authorized submission. |
+| Add a GIF to an existing listing | Demo | Root `preview.gif` on the default branch, then check the daily refresh. No issue needed. |
+| Listing QA, rename or delisting | Publish | Check [status, inactivity and migration](../skills/omarchy-plugin-publish/references/marketplace-submission.md#qa-and-recovery) before recommending a fix or resubmission. |
 
 Keep ordinary widget options inline in `shell.json`. Shared theme styling belongs to theme skills; a single plugin's incorrect token binding belongs to QML patterns. Use plugin-owned translation catalogs and current placement APIs only after checking host support.
 

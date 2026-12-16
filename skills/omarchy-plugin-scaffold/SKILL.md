@@ -21,4 +21,6 @@ For an optional full GitHub repository starter, read [repository template](refer
 
 Keep external installation explicit, action SHA pins intact, external text plain, and agent configuration outside installed runtime code. Replace sample behavior with the requested feature.
 
+For marketplace submissions, plan a real capture for every kind. The sample `preview.svg` is a placeholder. Commit a supported root image such as `preview.png` or `preview.gif` before submission.
+
 Run generated `./tests/run` and the toolkit validator when available. On Omarchy also run `omarchy plugin validate <path>`, then enable and verify the local result when requested. Report the actual entry points, results and unrun host checks. A generated scaffold alone does not complete a feature request.
